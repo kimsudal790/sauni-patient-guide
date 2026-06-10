@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBFAF7">
+<meta name="description" content="사계절치과 환자용 치료 안내 — 치료별 내원 과정과 주의사항을 쉽게 정리했어요.">
+<title>사계절치과 치료 안내 — 환자용</title>
+<style>
+:root{
+  --bg:#FBFAF7; --bg-soft:#F4F1EA; --card:#FFFFFF;
+  --fg:#1F1F1F; --fg-soft:#3A3A3A; --muted:#6E6E6E;
+  --rule:#E8E3D6; --shadow:0 1px 2px rgba(0,0,0,.04), 0 6px 18px rgba(0,0,0,.04);
+  --accent:#1D4ED8; --accent-soft:#EAF0FD;
+  --ok:#2F7A43; --ok-soft:#E7F2EA;
+  --warn:#9A6207; --warn-soft:#FBF1DA;
+  --danger:#B23217; --danger-soft:#FBE7E1;
+  --info:#1F4F84; --info-soft:#E7EFF8;
+  --radius:18px; --maxw:720px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1A1816; --bg-soft:#252220; --card:#221F1C;
+    --fg:#E8E4DC; --fg-soft:#C7C2B8; --muted:#9A968D;
+    --rule:#36322C; --shadow:0 1px 2px rgba(0,0,0,.3);
+    --accent:#7AB0FF; --accent-soft:#1E2A3E;
+    --ok:#7FCB92; --ok-soft:#1C2A20;
+    --warn:#E6B24E; --warn-soft:#2E2716;
+    --danger:#F0916F; --danger-soft:#2E1C16;
+    --info:#82B4EA; --info-soft:#17222E;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif;
+  font-size:17px; line-height:1.8; letter-spacing:-0.011em;
+  word-break:keep-all;
+}
+@media (min-width:560px){ body{font-size:18px} }
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 20px env(safe-area-inset-bottom) 20px}
+
+/* ---- Header ---- */
+header.top{padding:34px 0 8px; text-align:center}
+.brand{font-size:.82rem; font-weight:700; letter-spacing:.04em; color:var(--accent)}
+h1.title{font-size:1.7rem; line-height:1.3; margin:.3em 0 .15em; letter-spacing:-0.028em}
+.subtitle{color:var(--muted); font-size:.95rem; margin:0 0 6px}
+
+/* ---- Hero card ---- */
+.hero{
+  background:var(--ok-soft); border:1px solid var(--rule);
+  border-left:4px solid var(--ok); border-radius:var(--radius);
+  padding:16px 18px; margin:18px 0 6px; box-shadow:var(--shadow);
+}
+.hero b{color:var(--ok)}
+.hero .h-title{font-weight:800; margin-bottom:4px; color:var(--ok)}
+
+/* ---- Search + chips ---- */
+.tools{position:sticky; top:0; z-index:20; background:var(--bg); padding:12px 0 8px; margin-top:6px}
+.search{display:flex; align-items:center; gap:8px; background:var(--card);
+  border:1px solid var(--rule); border-radius:999px; padding:11px 16px; box-shadow:var(--shadow)}
+.search input{border:0; outline:0; background:transparent; color:var(--fg); font-size:1rem; width:100%; font-family:inherit}
+.search input::placeholder{color:var(--muted)}
+.search .ico{font-size:1.05rem; opacity:.7}
+.chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:10px}
+.chip{appearance:none; cursor:pointer; font-family:inherit; font-size:.86rem; font-weight:600;
+  padding:7px 13px; border-radius:999px; border:1px solid var(--rule);
+  background:var(--card); color:var(--fg-soft); transition:.15s}
+.chip[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#fff}
+.count{color:var(--muted); font-size:.82rem; margin:10px 2px 0}
+
+/* ---- Treatment card ---- */
+.tx{background:var(--card); border:1px solid var(--rule); border-radius:var(--radius);
+  margin:12px 0; box-shadow:var(--shadow); overflow:hidden; scroll-margin-top:140px}
+.tx>summary{list-style:none; cursor:pointer; padding:17px 18px; display:flex; align-items:center; gap:13px}
+.tx>summary::-webkit-details-marker{display:none}
+.tx-emoji{font-size:1.5rem; flex:none; width:40px; height:40px; display:flex; align-items:center; justify-content:center;
+  background:var(--bg-soft); border-radius:12px}
+.tx-head{flex:1; min-width:0}
+.tx-name{font-weight:800; font-size:1.08rem; line-height:1.25}
+.tx-meta{color:var(--muted); font-size:.84rem; margin-top:2px}
+.tx-visits{flex:none; font-size:.78rem; font-weight:700; color:var(--accent); background:var(--accent-soft);
+  padding:5px 9px; border-radius:999px; white-space:nowrap}
+.tx-arrow{flex:none; color:var(--muted); transition:transform .2s; font-size:.9rem}
+.tx[open] .tx-arrow{transform:rotate(90deg)}
+.tx-body{padding:0 18px 18px; border-top:1px solid var(--rule)}
+
+.oneliner{background:var(--accent-soft); border-radius:12px; padding:13px 15px; margin:15px 0;
+  font-weight:600; color:var(--fg)}
+.oneliner .lbl{display:block; font-size:.78rem; font-weight:800; color:var(--accent); margin-bottom:3px; letter-spacing:.02em}
+
+h3.sec{font-size:1rem; font-weight:800; margin:20px 0 10px; display:flex; align-items:center; gap:7px}
+
+/* visit timeline */
+.timeline{margin:6px 0 4px; padding:0; list-style:none}
+.visit{position:relative; padding:0 0 14px 26px; border-left:2px solid var(--rule)}
+.visit:last-child{border-left-color:transparent; padding-bottom:0}
+.visit::before{content:""; position:absolute; left:-7px; top:3px; width:12px; height:12px; border-radius:50%;
+  background:var(--accent); border:3px solid var(--card)}
+.visit .v-no{font-weight:800; font-size:.92rem; color:var(--accent)}
+.visit .v-gap{font-size:.78rem; color:var(--muted); font-weight:600; margin-left:6px}
+.visit .v-do{margin:2px 0 0}
+.visit .v-care{font-size:.92rem; color:var(--fg-soft); margin-top:4px;
+  background:var(--bg-soft); border-radius:9px; padding:7px 11px}
+.visit .v-care b{color:var(--warn)}
+
+/* callout */
+.call{border:1px solid var(--rule); border-left:4px solid var(--muted); border-radius:12px;
+  padding:12px 15px; margin:12px 0}
+.call .c-title{font-weight:800; margin-bottom:5px; display:flex; align-items:center; gap:7px}
+.call ul{margin:4px 0 0; padding-left:20px}
+.call li{margin:3px 0}
+.call.warn{background:var(--warn-soft); border-left-color:var(--warn)} .call.warn .c-title{color:var(--warn)}
+.call.danger{background:var(--danger-soft); border-left-color:var(--danger)} .call.danger .c-title{color:var(--danger)}
+.call.ok{background:var(--ok-soft); border-left-color:var(--ok)} .call.ok .c-title{color:var(--ok)}
+.call.info{background:var(--info-soft); border-left-color:var(--info)} .call.info .c-title{color:var(--info)}
+
+/* faq */
+.faq{border-top:1px solid var(--rule); padding:11px 0 0; margin-top:4px}
+.faq>summary{list-style:none; cursor:pointer; font-weight:700; padding:6px 0; display:flex; gap:8px}
+.faq>summary::-webkit-details-marker{display:none}
+.faq>summary::before{content:"Q"; color:var(--accent); font-weight:800; flex:none}
+.faq .a{padding:2px 0 8px 20px; color:var(--fg-soft); font-size:.96rem}
+.faq .a::before{content:"A "; color:var(--ok); font-weight:800}
+
+mark{background:linear-gradient(180deg,transparent 58%,#FFE9A8 58%); color:inherit; padding:0 2px; border-radius:2px}
+@media (prefers-color-scheme: dark){ mark{background:linear-gradient(180deg,transparent 58%,#5a4a1e 58%)} }
+.u{text-decoration:none; background:linear-gradient(180deg,transparent 62%,var(--accent-soft) 62%); padding:0 2px; font-weight:600}
+.danger-word{color:var(--danger); font-weight:700}
+.ok-word{color:var(--ok); font-weight:700}
+
+/* footer / disclaimer */
+.disclaimer{background:var(--bg-soft); border:1px solid var(--rule); border-radius:var(--radius);
+  padding:16px 18px; margin:24px 0 10px; font-size:.9rem; color:var(--muted)}
+.disclaimer b{color:var(--fg-soft)}
+footer.bot{text-align:center; color:var(--muted); font-size:.82rem; padding:18px 0 40px; line-height:1.7}
+.callbox{display:inline-flex; align-items:center; gap:7px; background:var(--accent); color:#fff;
+  text-decoration:none; font-weight:700; padding:11px 20px; border-radius:999px; margin:6px 0}
+.empty{text-align:center; color:var(--muted); padding:40px 0}
+.toTop{position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:30;
+  width:46px; height:46px; border-radius:50%; background:var(--accent); color:#fff; border:0; cursor:pointer;
+  font-size:1.2rem; box-shadow:var(--shadow); opacity:0; pointer-events:none; transition:.2s}
+.toTop.on{opacity:1; pointer-events:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">🦷 사계절치과</div>
+    <h1 class="title">치료 안내 — 우리 치과에서<br>이렇게 진행해요</h1>
+    <p class="subtitle">치료마다 <b>몇 번 오시는지</b>와 <b>집에서 지킬 주의사항</b>을 쉽게 정리했어요.</p>
+  </header>
+
+  <div class="hero">
+    <div class="h-title">⚡ 이 페이지는요</div>
+    전화를 못 받으셨어도 괜찮아요. 받으신 <b>치료 이름을 눌러서</b> 펼치면,
+    <b>몇 회 내원하고 회차마다 무엇을 하는지</b>, 그리고 <b>집에서 어떻게 관리하는지</b>를 보실 수 있어요.
+    궁금한 건 언제든 치과로 전화 주세요.
+  </div>
+
+  <div class="tools">
+    <label class="search">
+      <span class="ico">🔍</span>
+      <input id="q" type="search" inputmode="search" placeholder="치료 이름 검색 (예: 신경치료, 임플란트…)" autocomplete="off">
+    </label>
+    <div class="chips" id="chips"></div>
+    <div class="count" id="count"></div>
+  </div>
+
+  <div id="list"></div>
+  <div class="empty" id="empty" hidden>찾는 치료가 없어요. 다른 이름으로 검색해 보세요. 🙂</div>
+
+  <div class="disclaimer">
+    <b>꼭 읽어주세요.</b> 이 안내는 사계절치과의 일반적인 치료 과정을 쉽게 설명한 <b>참고 자료</b>예요.
+    회차·기간·주의사항은 환자분의 상태에 따라 <b>담당 원장님 판단으로 달라질 수 있어요.</b>
+    증상이 걱정되거나 응급 상황이면 안내문보다 <b>치과 전화 상담이 먼저예요.</b>
+  </div>
+
+  <footer class="bot">
+    <!-- ⚠️ 배포 전: 아래 tel:000-0000-0000 을 실제 사계절치과 대표번호로 바꿔주세요 -->
+    <a class="callbox" href="tel:000-0000-0000">📞 사계절치과 전화하기</a><br>
+    진료시간 · 평일 / 수요일 야간 진료(~19:30) · 일요일 휴진<br>
+    <span id="ver"></span>
+  </footer>
+
+</div>
+<button class="toTop" id="toTop" aria-label="맨 위로">↑</button>
+
+<script>
+/* ===== 사계절치과 환자 안내 데이터 =====
+   출처: procedures.yaml(우리 치과 SOP·회차/간격) + 임상위키 환자교육 섹션.
+   회차/간격은 우리 치과 표준값이며 환자 상태에 따라 달라질 수 있음. */
+const CATS = [
+  ["all","전체"],["보존","충치·신경"],["보철","씌우기·끼우기"],
+  ["외과","발치·수술"],["임플란트","임플란트"],["잇몸","잇몸"],
+  ["교정","교정"],["소아","어린이"],["예방","검진·예방"]
+];
+
+const TX = [
+ {id:"rct-ant", cat:"보존", emoji:"🩹", name:"신경치료 — 앞니",
+  meta:"근관치료(RCT) · 앞니", visits:"보통 3번",
+  one:"신경이 상한 치아 속을 깨끗이 비우고 약을 채워, <b>뽑지 않고 살리는</b> 치료예요.",
+  steps:[
+   {no:"1번째",gap:"",do:"신경 제거 + 속 길 넓히기(발수·확대)",care:"마취가 풀릴 때까지 <b>볼·입술 깨물지 않기</b>. 약간 욱신거릴 수 있어요."},
+   {no:"2번째",gap:"약 1주 뒤",do:"속 소독 + 약 채우기(세척·충전)",care:"치료 후 <b>며칠 시큰함은 정상</b>이에요. 단단한 음식은 반대쪽으로."},
+   {no:"3번째",gap:"약 1주 뒤",do:"신경관 최종 충전(가압근충) 후 마무리",care:"치아가 약해져 있어 보통 <b>씌우기(크라운)로 이어져요</b>."}
+  ],
+  care:[
+   {t:"warn",ti:"치료 사이에 지킬 것",li:["임시로 막아둔 약이 빠지지 않게 <b>끈적·딱딱한 음식 피하기</b>","치료 중인 치아로 세게 씹지 않기","많이 아프면 처방약을 시간 맞춰 드세요"]},
+   {t:"danger",ti:"이럴 땐 연락 주세요",li:["가라앉던 통증이 <b>다시 심해지거나 욱신거릴 때</b>","잇몸이 붓고 <b>고름·열</b>이 날 때","임시 충전재가 통째로 빠졌을 때"]}
+  ],
+  reassure:"치료 다음 날 아픈 건 흔한 일이에요. 보통 <b>며칠 안에 가라앉고</b>, 깊은 염증이었다면 완전히 편해지기까지 <b>몇 주가 걸리기도 해요.</b> 걱정되면 참지 말고 전화 주세요.",
+  faq:[["치료 중에 아픈가요?","마취를 충분히 해서 치료 중엔 거의 아프지 않아요. 끝나고 며칠 시큰한 건 정상이에요."],
+       ["왜 여러 번 와야 하나요?","신경 속을 완전히 깨끗하게 소독하려면 시간이 필요해요. 서두르면 재발할 수 있어요."]]},
+
+ {id:"rct-molar", cat:"보존", emoji:"🦷", name:"신경치료 — 어금니",
+  meta:"근관치료(RCT) · 어금니", visits:"보통 4번",
+  one:"신경관이 여러 개라 <b>앞니보다 한 번 더</b> 오셔서 꼼꼼히 치료해요.",
+  steps:[
+   {no:"1번째",gap:"",do:"신경 제거(발수)",care:"마취 풀릴 때까지 깨물기 주의. 욱신거림은 정상이에요."},
+   {no:"2번째",gap:"약 1주 뒤",do:"신경관 넓히기(확대)",care:"임시 충전재 보호 — 끈적한 음식 피하기."},
+   {no:"3번째",gap:"약 1주 뒤",do:"신경관 소독(세척)",care:"시큰함이 남을 수 있어요. 반대쪽으로 식사."},
+   {no:"4번째",gap:"약 1주 뒤",do:"최종 충전(가압근충) 후 마무리",care:"이후 보통 <b>씌우기(크라운)</b>로 이어져요."}
+  ],
+  care:[
+   {t:"warn",ti:"치료 사이에 지킬 것",li:["임시 충전재 보호 — 끈적·딱딱한 음식 피하기","치료 치아로 세게 씹지 않기","처방약은 시간 맞춰"]},
+   {t:"danger",ti:"이럴 땐 연락 주세요",li:["통증이 <b>다시 심해질 때</b>","잇몸이 붓고 고름·열","임시 충전재가 빠졌을 때"]}
+  ],
+  reassure:"어금니는 신경관이 많아 횟수가 늘 수 있어요. <b>치아를 살리기 위한 과정</b>이니 안심하세요.",
+  faq:[["앞니보다 왜 더 오나요?","어금니는 신경관이 3~4개로 많아서, 하나하나 소독하려면 한 번 더 필요해요."]]},
+
+ {id:"rerct", cat:"보존", emoji:"🔁", name:"재신경치료",
+  meta:"이전 신경치료 재치료", visits:"3~4번",
+  one:"예전에 신경치료한 치아에 <b>다시 염증</b>이 생겼을 때, 속을 열어 재소독하는 치료예요.",
+  steps:[
+   {no:"1번째",gap:"",do:"기존 충전물 제거 + 원인 확인(필요시 CBCT)",care:"마취 주의. 욱신거림 정상."},
+   {no:"2~3번째",gap:"각 약 1주",do:"속 재소독 + 약 교체",care:"임시 충전재 보호, 반대쪽 식사."},
+   {no:"마지막",gap:"약 1주 뒤",do:"최종 충전 후 마무리(보통 크라운 연계)",care:"씌우기로 이어지는 경우가 많아요."}
+  ],
+  care:[
+   {t:"warn",ti:"치료 사이에 지킬 것",li:["임시 충전재 보호","치료 치아로 세게 씹지 않기"]},
+   {t:"danger",ti:"이럴 땐 연락 주세요",li:["붓기·고름·열","통증이 다시 심해질 때"]}
+  ],
+  reassure:"재치료 성공률은 <b>약 80%</b>예요. 한 번 더 살릴 기회를 만드는 치료랍니다.",
+  faq:[["꼭 다시 해야 하나요?","치아를 더 오래 쓰기 위한 선택이에요. 상태에 따라 발치 후 임플란트와 비교해 원장님과 상의해요."]]},
+
+ {id:"resin", cat:"보존", emoji:"⚪", name:"충치치료(레진)",
+  meta:"레진 수복 · 직접 충전", visits:"보통 1번(당일)",
+  one:"충치를 긁어내고 <b>치아색 재료(레진)로 바로 채워</b> 당일에 끝나요.",
+  steps:[
+   {no:"1번째",gap:"",do:"충치 제거 + 레진 충전·광중합 + 다듬기",care:"<b>마취 풀릴 때까지 식사 금지</b>(볼 깨물기 주의). 굳혀서 바로 식사 가능."}
+  ],
+  care:[
+   {t:"info",ti:"치료 후 정상 반응",li:["며칠간 <b>찬물에 시린 느낌</b>은 정상이에요","씹을 때 높은 느낌이 있으면 말씀해 주세요(살짝 다듬어요)"]},
+   {t:"danger",ti:"이럴 땐 연락 주세요",li:["시린 게 <b>점점 심해지거나</b> 가만히 있어도 아플 때","충전물이 떨어졌을 때"]}
+  ],
+  reassure:"레진 직후 며칠 시린 건 흔해요. 보통 <b>1~2주면 안정</b>돼요.",
+  faq:[["당일에 끝나나요?","네, 대부분 한 번에 끝나요. 충치가 깊으면 신경치료가 필요할 수 있어요."],
+       ["때운 게 검게 변하나요?","레진은 시간이 지나며 착색될 수 있어요. 정기검진 때 봐드려요."]]},
+
+ {id:"cagi", cat:"보존", emoji:"🪥", name:"치경부(목) 마모 치료",
+  meta:"치경부 마모 GI 수복", visits:"보통 1번",
+  one:"잘못된 칫솔질·이갈이로 <b>잇몸 근처가 파인 곳</b>을 메우는 치료예요.",
+  steps:[
+   {no:"1번째",gap:"",do:"파인 부분 정리 + 재료 충전 + 연마",care:"당일 식사 가능. 시린 증상이 줄어들어요."}
+  ],
+  care:[
+   {t:"info",ti:"재발을 줄이려면",li:["<b>옆으로 박박 닦지 말고</b> 부드럽게 돌려 닦기","이갈이가 있으면 장치(나이트가드) 상담"]},
+   {t:"danger",ti:"이럴 땐 연락 주세요",li:["메운 부분이 떨어졌을 때","시린 게 심해질 때"]}
+  ],
+  reassure:"칫솔질 습관을 바꾸면 <b>재발을 많이 줄일 수 있어요.</b>",
+  faq:[["왜 자꾸 파이나요?","센 칫솔질과 이갈이가 가장 흔한 원인이에요. 습관 교정이 함께 가야 해요."]]},
+
+ {id:"inlay", cat:"보철", emoji:"🧩", name:"인레이 / 온레이",
+  meta:"부분 보철(맞춤 충전)", visits:"보통 2번",
+  one:"충치가 커서 레진으론 부족할 때, <b>본을 떠 맞춤 조각을 만들어</b> 끼우는 치료예요.",
+  steps:[
+   {no:"1번째",gap:"",do:"충치 제거 + 본뜨기(인상) + 임시 충전",care:"임시재가 빠지지 않게 <b>끈적한 음식 피하기</b>. 반대쪽으로 식사."},
+   {no:"2번째",gap:"약 1주 뒤",do:"맞춤 인레이 접착(set) + 교합 확인",care:"접착 후 1시간 식사 주의. 높은 느낌 있으면 말씀."}
+  ],
+  care:[
+   {t:"info",ti:"치료 후 정상 반응",li:["며칠 시린 느낌 정상","1주 뒤 점검 때 교합을 한 번 더 확인해요"]},
+   {t:"danger",ti:"이럴 땐 연락 주세요",li:["인레이가 빠지거나 깨졌을 때","씹을 때 계속 아플 때"]}
+  ],
+  reassure:"맞춤 제작이라 레진보다 <b>튼튼하고 오래 가요.</b>",
+  faq:[["레진이랑 뭐가 달라요?","범위가 큰 충치에 적합해요. 본을 떠 정밀하게 만들어 더 견고해요."]]},
+
+ {id:"crown", cat:"보철", emoji:"👑", name:"크라운(씌우기)",
+  meta:"PFM·지르코니아 크라운", visits:"보통 3번",
+  one:"약해지거나 신경치료한 치아를 <b>전체적으로 씌워 보호</b>하는 치료예요.",
+  steps:[
+   {no:"1번째",gap:"",do:"치아 다듬기 + 본뜨기(인상) + 임시치아 장착",care:"<b>임시치아 주의</b> — 끈적·딱딱한 음식 피하기. 빠지면 보관해 오세요."},
+   {no:"2번째",gap:"약 1주 뒤",do:"맞춤 크라운 임시 접착 + 맞물림·모양 확인",care:"불편하면 바로 말씀(이때 조정해요). 임시 접착이라 조심."},
+   {no:"3번째",gap:"약 1주 뒤",do:"최종 접착 + 방사선 확인으로 마무리",care:"접착 후 1시간 식사 주의. <b>경계부 칫솔질 꼼꼼히</b>."}
+  ],
+  care:[
+   {t:"info",ti:"치료 후 정상 반응",li:["처음 1~2주는 <b>이물감</b>이 있다가 자연스러워져요","찬 것에 살짝 시릴 수 있어요"]},
+   {t:"danger",ti:"이럴 땐 연락 주세요",li:["크라운이 빠지거나 깨졌을 때","씹을 때 계속 높거나 아플 때","경계 잇몸이 붓고 피날 때"]}
+  ],
+  reassure:"새 크라운은 1~2주면 <b>내 이처럼 익숙해져요.</b> 경계부 관리만 잘하면 오래 써요.",
+  faq:[["임시치아로 잘 씹어도 되나요?","임시는 약해요. 끈적·딱딱한 건 피하고 반대쪽으로 드세요."],
+       ["금니·도자기 중 뭐가 좋아요?","위치·맞물림·심미에 따라 달라요. 원장님과 상의해 정해요."]]},
+
+ {id:"bridge", cat:"보철", emoji:"🌉", name:"브릿지(연결 보철)",
+  meta:"가공의치 · 빠진 이 연결", visits:"보통 3번",
+  one:"빠진 이 <b>양옆을 기둥 삼아 다리처럼 연결</b>해 채우는 치료예요.",
+  steps:[
+   {no:"1번째",gap:"",do:"양옆 치아 다듬기 + 본뜨기 + 임시 브릿지",care:"임시 브릿지 주의 — 끈적·딱딱한 음식 피하기."},
+   {no:"2번째",gap:"약 1주 뒤",do:"임시 접착 + 맞물림·모양 확인",care:"불편하면 바로 말씀."},
+   {no:"3번째",gap:"약 1주 뒤",do:"최종 접착으로 마무리",care:"<b>다리 밑 청소(치실·치간칫솔)</b>가 가장 중요해요."}
+  ],
+  care:[
+   {t:"info",ti:"가장 중요한 관리",li:["연결된 <b>다리 아래에 음식이 끼기 쉬워요</b> — 치실고리·치간칫솔 사용","경계부 꼼꼼히 닦기"]},
+   {t:"danger",ti:"이럴 땐 연락 주세요",li:["브릿지가 흔들리거나 빠졌을 때","기둥 치아가 시리거나 아플 때"]}
+  ],
+  reassure:"청소 습관만 들이면 <b>오래 편하게</b> 쓰실 수 있어요.",
+  faq:[["임플란트랑 뭐가 달라요?","브릿지는 양옆 이를 깎아 연결해요. 임플란트는 옆 이를 안 건드려요. 상황에 따라 선택해요."]]},
+
+ {id:"laminate", cat:"보철", emoji:"✨", name:"라미네이트",
+  meta:"심미 보철 · 앞니", visits:"보통 3번",
+  one:"앞니 표면을 <b>아주 얇게 다듬고 도자기를 붙여</b> 모양·색을 예쁘게 하는 치료예요.",
+  steps:[
+   {no:"1번째",gap:"",do:"상담 + 디자인 + 살짝 다듬고 본뜨기",care:"다듬은 면이 살짝 시릴 수 있어요."},
+   {no:"2번째",gap:"약 1주 뒤",do:"색·모양 확인(try-in)",care:"마음에 드는 색을 함께 골라요."},
+   {no:"3번째",gap:"",do:"최종 접착으로 마무리",care:"접착 후 단단한 것 주의. <b>앞니로 질긴 것 베어 물지 않기</b>."}
+  ],
+  care:[
+   {t:"info",ti:"오래 예쁘게 쓰려면",li:["앞니로 <b>딱딱한 것 베어 물지 않기</b>(껍질·뼈·얼음)","이갈이 있으면 나이트가드 권장"]},
+   {t:"danger",ti:"이럴 땐 연락 주세요",li:["라미네이트가 깨지거나 떨어졌을 때"]}
+  ],
+  reassure:"치아를 거의 안 깎아 <b>자연스러운 심미</b>가 장점이에요. 습관만 조심하면 돼요.",
+  faq:[["미백이랑 같이 하나요?","미백을 먼저 하면 2~4주 기다린 뒤 진행해요. 색을 안정시키기 위해서예요."]]},
+
+ {id:"denture", cat:"보철", emoji:"😬", name:"틀니(부분·완전)",
+  meta:"부분틀니 4번 · 완전틀니 5번", visits:"4~5번",
+  one:"여러 개 빠진 이를 <b>끼웠다 뺐다 하는 틀니</b>로 채우는 치료예요. 입에 맞추는 과정이 여러 번 필요해요.",
+  steps:[
+   {no:"1번째",gap:"",do:"진단 + 1차 본뜨기",care:"잇몸 상태를 함께 확인해요."},
+   {no:"2번째",gap:"약 1주",do:"정밀 본뜨기(완전틀니는 2차 인상)",care:""},
+   {no:"3번째",gap:"약 1주",do:"맞물림·배열 확인(try-on)",care:"모양·발음을 함께 확인해요."},
+   {no:"4~5번째",gap:"약 1주",do:"완성 틀니 장착 + 조정",care:"<b>처음엔 불편한 게 정상</b> — 며칠 적응 후 조정 방문해요."}
+  ],
+  care:[
+   {t:"info",ti:"적응 요령",li:["처음엔 <b>부드러운 음식</b>부터, 양쪽으로 천천히","발음은 며칠 연습하면 좋아져요","밤엔 빼서 물에 보관(잇몸 휴식)"]},
+   {t:"warn",ti:"이럴 땐 조정 방문",li:["특정 부위가 <b>아프거나 헐 때</b> — 직접 갈지 말고 오세요","자꾸 헐거나 빠질 때"]}
+  ],
+  reassure:"틀니는 <b>맞춰가는 과정</b>이에요. 초반 조정 몇 번이면 훨씬 편해져요.",
+  faq:[["바로 잘 씹어지나요?","처음엔 어색해요. 부드러운 것부터 연습하면 점점 편해져요. 아프면 꼭 조정 받으세요."]]},
+
+ {id:"ext-simple", cat:"외과", emoji:"🦷", name:"발치(이 뽑기)",
+  meta:"단순발치 · 다음날 소독+1주 실밥", visits:"1번 + 소독·실밥",
+  one:"살리기 어려운 치아를 <b>안전하게 뽑는</b> 치료예요. 뽑은 뒤 관리가 회복을 좌우해요.",
+  steps:[
+   {no:"발치일",gap:"",do:"마취 후 발치 + 거즈 물기",care:"<b>거즈 30분 이상 꽉 물기</b>(피가 멈출 때까지). 침·피는 뱉지 말고 삼키기."},
+   {no:"다음 날",gap:"1일 뒤",do:"소독 점검(drs)",care:"부기·통증 확인해요."},
+   {no:"1주 뒤",gap:"",do:"실밥 제거(s/o)",care:"아물면 다음 단계(임플란트 등) 상담."}
+  ],
+  care:[
+   {t:"danger",ti:"발치 당일 절대 금지 (피떡 보호)",li:["<b>침 뱉기·빨대·가글 금지</b>(피떡이 빠지면 회복 지연)","<b>금연·금주</b>","뜨거운 음식·사우나·격한 운동 금지","빠는 동작 금지"]},
+   {t:"warn",ti:"당일~며칠 권장",li:["부드럽고 미지근한 음식","얼음찜질(첫날 볼 바깥)","처방약·항생제 끝까지 복용","반대쪽으로 식사"]},
+   {t:"danger",ti:"이럴 땐 바로 연락",li:["거즈 물어도 <b>피가 멈추지 않을 때</b>","2~3일 뒤 <b>통증이 더 심해질 때</b>(드라이소켓 의심)","열·심한 붓기·고름"]}
+  ],
+  reassure:"<b>피떡(혈병) 보호가 핵심</b>이에요. 빨대·가글만 참아도 회복이 훨씬 순조로워요.",
+  faq:[["피가 계속 나요.","새 거즈를 30분 더 꽉 물어보세요. 그래도 멈추지 않으면 전화 주세요."],
+       ["술·담배 언제부터요?","최소 3~7일은 참으세요. 회복을 크게 방해해요."]]},
+
+ {id:"wisdom", cat:"외과", emoji:"🧊", name:"사랑니 발치",
+  meta:"매복 사랑니 · 다음날 소독+1주 실밥", visits:"1번 + 소독·실밥",
+  one:"비뚤게 누운 사랑니를 <b>잇몸을 열고(필요시 나눠) 뽑는</b> 치료예요. 일반 발치보다 부기가 더 와요.",
+  steps:[
+   {no:"수술일",gap:"",do:"마취 + (필요시 치아 분할) 발치 + 봉합",care:"<b>거즈 30분 이상 꽉 물기</b>(피가 멈출 때까지). 붓기 줄이는 약 처방."},
+   {no:"다음 날",gap:"1일 뒤",do:"소독 점검(drs)",care:"부기·통증 확인."},
+   {no:"1주 뒤",gap:"",do:"실밥 제거(s/o)",care:"입 벌리기 점점 편해져요."}
+  ],
+  care:[
+   {t:"danger",ti:"수술 당일 절대 금지",li:["<b>침 뱉기·빨대·가글 금지</b>","<b>금연·금주</b>","뜨거운 음식·사우나·운동 금지"]},
+   {t:"warn",ti:"부기·통증 관리",li:["첫날 <b>볼 바깥 얼음찜질</b>(부기 ↓)","2~3일째가 부기 절정 — 정상이에요","처방약·항생제 끝까지","부드러운 음식, 입 크게 안 벌리기"]},
+   {t:"danger",ti:"이럴 땐 바로 연락",li:["<b>입이 안 벌어지고</b> 통증·열이 심할 때","3일 뒤 통증이 더 심해질 때(드라이소켓)","아랫입술·턱 <b>저린 느낌</b>이 지속될 때","멈추지 않는 출혈"]}
+  ],
+  reassure:"<b>2~3일째 부기는 절정</b>이고 그 뒤로 빠르게 좋아져요. 찜질과 약만 잘 챙기면 돼요.",
+  faq:[["많이 붓나요?","2~3일은 붓고 멍이 들 수 있어요. 정상 과정이에요. 찜질이 도움 돼요."],
+       ["입이 잘 안 벌어져요.","수술 후 흔해요. 보통 1~2주면 좋아져요. 길어지면 알려주세요."]]},
+
+ {id:"iandd", cat:"외과", emoji:"🚑", name:"잇몸 소염술(응급)",
+  meta:"I&D · 고름 빼기", visits:"1번 + 점검",
+  one:"잇몸·뺨이 심하게 부어 <b>고름을 빼주는 응급 처치</b>예요. 통증을 빨리 줄여줘요.",
+  steps:[
+   {no:"처치일",gap:"",do:"마취 후 절개로 고름 배출 + 약 처방",care:"통증이 빠르게 줄어요. 항생제 꼭 챙기기."},
+   {no:"점검",gap:"1일~1주",do:"소독·경과 확인",care:"가라앉으면 <b>원인 치료(신경치료 등)</b> 시작."}
+  ],
+  care:[
+   {t:"warn",ti:"처치 후",li:["<b>항생제 끝까지</b> 복용(증상 좋아져도 중단 금지)","따뜻한 소금물 가글(원장 지시 시)","부드러운 음식"]},
+   {t:"danger",ti:"이럴 땐 바로 연락",li:["붓기가 <b>눈·목으로 번지거나</b> 숨쉬기·삼키기 불편","고열이 지속될 때"]}
+  ],
+  reassure:"고름을 빼면 <b>통증이 금방 줄어요.</b> 다만 근본 원인은 따로 치료해야 해요.",
+  faq:[["이것만 하면 끝인가요?","아니에요. 부기가 가라앉으면 원인 치아를 치료(신경치료·발치 등)해야 재발을 막아요."]]},
+
+ {id:"implant", cat:"임플란트", emoji:"🔩", name:"임플란트",
+  meta:"식립 → 약 12주 → 2차 → 보철 3번", visits:"여러 단계(몇 개월)",
+  one:"빠진 이 자리에 <b>인공 뿌리(나사)를 심고</b>, 뼈와 붙은 뒤 <b>이를 올리는</b> 치료예요. 단계마다 기다림이 있어요.",
+  steps:[
+   {no:"1차 수술",gap:"",do:"인공 뿌리(픽스처) 심기",care:"<b>거즈 30분 이상 꽉 물기·찜질</b>. 다음날 소독, 1주 실밥. 끈적·딱딱·뜨거운 음식 피하기."},
+   {no:"기다림",gap:"약 12주",do:"뼈와 임플란트가 단단히 붙는 기간",care:"이 사이 <b>심은 곳 자극 금지</b>, 칫솔 부드럽게."},
+   {no:"2차 수술",gap:"",do:"잇몸 모양 만들기(힐링 어버트먼트)",care:"잇몸이 약 2주 자리잡아요. 가벼운 처치예요."},
+   {no:"보철 1~3번",gap:"약 2주 뒤부터",do:"본뜨기 → 맞춤 → 최종 장착(이 올리기)",care:"최종 장착 후 1주 점검. 처음엔 살살 씹기."}
+  ],
+  care:[
+   {t:"danger",ti:"수술 직후 (발치와 동일)",li:["<b>침 뱉기·빨대·가글·금연·금주</b>","뜨거운 음식·사우나·운동 금지","처방약·항생제 끝까지"]},
+   {t:"warn",ti:"붙는 기간 관리",li:["심은 부위 <b>세게 씹지 않기</b>","부드러운 칫솔로 주변 청결 유지","정기 점검 빠지지 않기"]},
+   {t:"danger",ti:"이럴 땐 연락 주세요",li:["심은 부위가 <b>심하게 붓거나 아플 때</b>","임시·최종 보철이 흔들리거나 빠질 때","나사 푸는 느낌·열·고름"]}
+  ],
+  reassure:"기다리는 기간이 길게 느껴져도, <b>뼈와 잘 붙어야 오래 써요.</b> 나사가 먼저 풀려 임플란트를 보호하도록 설계돼 있으니 안심하세요.",
+  faq:[["왜 이렇게 오래 걸려요?","인공뿌리가 뼈와 단단히 붙는 데 약 3개월이 필요해요. 서두르면 실패 위험이 커요."],
+       ["아픈가요?","수술은 마취로 진행하고, 보통 발치와 비슷한 정도예요. 찜질과 약으로 관리돼요."],
+       ["관리 안 하면요?","임플란트도 잇몸병(임플란트 주위염)이 와요. 칫솔질·정기검진이 평생 관리예요."]]},
+
+ {id:"bonegraft", cat:"임플란트", emoji:"🧱", name:"뼈이식(골이식)",
+  meta:"잇몸뼈 보강", visits:"1번 + 소독·실밥",
+  one:"임플란트를 심을 <b>뼈가 부족할 때 뼈를 보강</b>하는 치료예요. 임플란트와 같이 하기도 해요.",
+  steps:[
+   {no:"수술일",gap:"",do:"부족한 부위에 뼈 이식재 채우기 + 봉합",care:"<b>거즈 30분 이상 꽉 물기·찜질</b>. 다음날 소독, 1주 실밥."},
+   {no:"치유 기간",gap:"약 4~6개월",do:"이식한 뼈가 자리잡는 기간",care:"이식 부위 <b>누르거나 자극 금지</b>."}
+  ],
+  care:[
+   {t:"danger",ti:"수술 직후",li:["<b>침 뱉기·빨대·가글·금연·금주</b>","뜨거운 음식·사우나·운동 금지","코 세게 풀지 않기(윗턱일 때)"]},
+   {t:"warn",ti:"치유 기간",li:["이식 부위 무리한 힘 금지","부드러운 음식·청결 유지"]},
+   {t:"danger",ti:"이럴 땐 연락 주세요",li:["이식재가 새 나오는 느낌·심한 붓기","열·고름"]}
+  ],
+  reassure:"뼈가 자리잡는 데 시간이 필요해요. <b>튼튼한 토대를 만드는 과정</b>이라 임플란트 성공률을 높여줘요.",
+  faq:[["뼈가 내 살처럼 붙나요?","이식재가 점차 내 뼈로 바뀌어요. 4~6개월 기다리는 이유예요."]]},
+
+ {id:"sinus", cat:"임플란트", emoji:"🫁", name:"상악동 거상술",
+  meta:"윗 어금니 뼈 보강", visits:"1번 + 소독·실밥",
+  one:"윗 어금니 위 <b>빈 공간(상악동)을 들어올려 뼈를 채워</b> 임플란트 자리를 만드는 치료예요.",
+  steps:[
+   {no:"수술일",gap:"",do:"상악동 막을 올리고 뼈 이식 + 봉합",care:"<b>거즈 30분 이상 꽉 물기</b>. 코 세게 풀지 않기. 찜질."},
+   {no:"치유 기간",gap:"약 6개월",do:"뼈가 자리잡는 기간",care:"코 자극 피하기, 부드러운 음식."}
+  ],
+  care:[
+   {t:"danger",ti:"수술 직후 (특히 코 주의)",li:["<b>코 세게 풀지 않기</b>","재채기는 <b>입을 벌리고</b>","빨대·가글·금연·금주","비행기·잠수 당분간 피하기"]},
+   {t:"danger",ti:"이럴 땐 연락 주세요",li:["코피·코로 물 넘어가는 느낌","심한 붓기·열"]}
+  ],
+  reassure:"코 관련 주의만 잘 지키면 <b>안전하게 회복</b>해요. 윗 어금니 임플란트를 위한 중요한 토대예요.",
+  faq:[["코랑 연결되나요?","상악동(빈 공간)을 다루기 때문에 코를 세게 풀면 안 돼요. 잘 지키면 문제없어요."]]},
+
+ {id:"scaling", cat:"잇몸", emoji:"🪥", name:"스케일링",
+  meta:"치석 제거 · 예방", visits:"보통 1번",
+  one:"잇몸병의 원인인 <b>치석을 제거</b>하는 치료예요. 1년에 1회 건강보험 적용돼요.",
+  steps:[
+   {no:"1번째",gap:"",do:"치석·플라크 제거 + 연마",care:"당일 약간 시릴 수 있어요. 따뜻한 물로 양치."}
+  ],
+  care:[
+   {t:"info",ti:"치료 후 정상 반응",li:["며칠 <b>시린 느낌</b>은 정상(치석에 덮였던 면이 드러나서)","잇몸에서 약간 피가 날 수 있어요"]},
+   {t:"info",ti:"이가 벌어진 느낌?",li:["치석이 빠진 자리라 <b>원래 잇몸 상태</b>예요. 붓기가 빠지며 생기는 정상 반응이에요"]}
+  ],
+  reassure:"시린 느낌은 <b>며칠이면 좋아져요.</b> 정기 스케일링이 잇몸병 예방의 기본이에요.",
+  faq:[["스케일링하면 이가 갈리나요?","아니에요. 치아가 아니라 치석만 떼어내요. 시린 건 일시적이에요."]]},
+
+ {id:"perio", cat:"잇몸", emoji:"🩸", name:"잇몸치료(SRP)",
+  meta:"치주치료 · 분면별", visits:"보통 3~4번",
+  one:"잇몸 속 깊은 곳의 <b>치석·염증을 마취하고 꼼꼼히 제거</b>하는 치료예요. 입을 나눠 여러 번 와요.",
+  steps:[
+   {no:"1~4번째",gap:"각 약 5일",do:"부위(분면)별 마취 후 잇몸 속 깊은 치석 제거",care:"<b>마취 풀릴 때까지 식사 금지</b>. 시린 증상 정상."},
+   {no:"재평가",gap:"6~8주 뒤",do:"잇몸 회복 정도 확인",care:"필요시 추가 치료·잇몸관리(SPT) 안내."}
+  ],
+  care:[
+   {t:"info",ti:"치료 후 정상 반응",li:["<b>시린 느낌·약간의 피</b>는 정상","이 사이 공간이 생긴 듯한 느낌(붓기 빠짐)"]},
+   {t:"warn",ti:"회복을 돕는 관리",li:["<b>금연</b>(잇몸 회복에 큰 영향)","당뇨 있으면 혈당 관리","부드러운 칫솔질 + 치실"]},
+   {t:"danger",ti:"이럴 땐 연락 주세요",li:["피가 멈추지 않을 때","통증이 심해지거나 붓기·고름"]}
+  ],
+  reassure:"잇몸치료 후 <b>3~4개월마다 잇몸관리</b>를 받으면 이를 훨씬 오래 지켜요.",
+  faq:[["이가 흔들리는데 빼야 하나요?","잇몸치료로 잡아볼 수 있어요. 원장님이 보존 가능성을 판단해요."],
+       ["왜 여러 번 나눠 하나요?","마취하고 깊은 치석까지 꼼꼼히 제거하려면 부위를 나누는 게 정확해요."]]},
+
+ {id:"ortho", cat:"교정", emoji:"🪛", name:"교정",
+  meta:"장치 부착 → 월 조정 → 마무리", visits:"여러 번(개월~년)",
+  one:"치아를 <b>조금씩 움직여 가지런하게</b> 하는 치료예요. 한 달 간격으로 오래 다녀요.",
+  steps:[
+   {no:"시작",gap:"",do:"장치 부착(브라켓 등)",care:"며칠 <b>뻐근·시큰함</b> 정상. 부드러운 음식부터."},
+   {no:"매달",gap:"4~6주 간격",do:"철사 조정 + 경과 확인",care:"조정 후 며칠 다시 뻐근할 수 있어요."},
+   {no:"마무리",gap:"",do:"장치 제거 + 유지장치 착용",care:"<b>유지장치를 꾸준히</b> 껴야 되돌아가지 않아요."}
+  ],
+  care:[
+   {t:"warn",ti:"교정 중 관리",li:["<b>끈적·딱딱한 음식 피하기</b>(장치 떨어짐 방지)","칫솔질을 평소보다 꼼꼼히(충치·잇몸 주의)","아프면 부드러운 음식·진통제","교정용 왁스로 입안 쓸림 완화"]},
+   {t:"danger",ti:"이럴 땐 연락 주세요",li:["장치가 떨어지거나 철사가 찔러 아플 때","조정 후 통증이 너무 심할 때"]}
+  ],
+  reassure:"움직일 때 뻐근한 건 <b>이가 잘 이동하는 신호</b>예요. 며칠이면 적응돼요.",
+  faq:[["많이 아픈가요?","조정 후 2~3일 뻐근하다가 좋아져요. 부드러운 음식과 진통제로 넘겨요."],
+       ["유지장치 꼭 껴야 하나요?","네. 안 끼면 되돌아갈 수 있어 교정만큼 중요해요."]]},
+
+ {id:"sealant", cat:"소아", emoji:"🧒", name:"어린이 실란트(홈 메우기)",
+  meta:"치면열구전색 · 예방", visits:"보통 1번",
+  one:"어금니의 <b>깊은 홈을 미리 메워</b> 충치를 예방하는 치료예요. 아프지 않아요.",
+  steps:[
+   {no:"1번째",gap:"",do:"치아 홈 청소 + 실란트 도포·굳히기",care:"마취 없이 끝나요. 바로 식사 가능."}
+  ],
+  care:[
+   {t:"info",ti:"치료 후",li:["처음 며칠 <b>높은 느낌</b>이 있을 수 있어요(곧 적응)","아주 끈적한 것(엿·캐러멜)은 떨어질 수 있어 주의"]},
+   {t:"info",ti:"점검",li:["1주 뒤 또는 <b>정기검진 때 탈락 여부</b>를 확인해요"]}
+  ],
+  reassure:"실란트는 <b>충치 예방에 효과적</b>이에요. 그래도 칫솔질은 꼭 해야 해요.",
+  faq:[["떨어지면 어떡하죠?","정기검진 때 확인해 다시 해드려요. 떨어진 걸 알면 알려주세요."]]},
+
+ {id:"pulpotomy", cat:"소아", emoji:"👶", name:"어린이 신경치료 + 금속관",
+  meta:"치수절단술 + 기성 금속관", visits:"보통 2번",
+  one:"유치 충치가 깊을 때 <b>신경 일부를 치료하고 은색 크라운을 씌워</b> 영구치가 날 때까지 지키는 치료예요.",
+  steps:[
+   {no:"1번째",gap:"",do:"신경 일부 치료(치수절단) + 약 + 임시 충전",care:"마취 주의(볼 깨물기). 부드러운 음식."},
+   {no:"2번째",gap:"2~3일~1주",do:"기성 금속관(은색 크라운) 씌우기",care:"당일 가능. 처음 이물감은 곧 적응."}
+  ],
+  care:[
+   {t:"info",ti:"치료 후",li:["며칠 시큰함·이물감 정상","끈적한 것(껌·엿) 피하기"]},
+   {t:"danger",ti:"이럴 땐 연락 주세요",li:["크라운이 빠졌을 때","계속 아파하거나 잇몸이 부을 때"]}
+  ],
+  reassure:"은색이라 보기엔 아쉬워도, <b>영구치가 날 자리를 지켜주는</b> 튼튼한 방법이에요.",
+  faq:[["유치인데 꼭 치료해요?","유치가 빠질 때까지 자리를 지켜야 영구치가 제대로 나요. 방치하면 더 아파요."]]},
+
+ {id:"checkup", cat:"예방", emoji:"🗓️", name:"정기검진(리콜)",
+  meta:"3~6개월마다 점검", visits:"정기 방문",
+  one:"치료가 끝나도 <b>정기적으로 점검</b>하면 큰 문제를 미리 막을 수 있어요. 이 문자도 그 안내예요.",
+  steps:[
+   {no:"방문",gap:"3~6개월마다",do:"충치·잇몸·보철물 점검 + 필요시 스케일링",care:"관리가 좋으면 6개월, 잇몸 관리 필요하면 더 짧게."}
+  ],
+  care:[
+   {t:"ok",ti:"왜 정기검진이 중요할까요",li:["충치·잇몸병은 <b>아프기 전에</b> 발견할수록 간단히 끝나요","임플란트·보철물도 정기 점검이 수명을 늘려요","비용·시간이 훨씬 적게 들어요"]},
+   {t:"info",ti:"이런 분은 더 자주",li:["잇몸치료 받으신 분, 임플란트 하신 분, 당뇨·흡연하시는 분"]}
+  ],
+  reassure:"검진은 <b>치료보다 훨씬 쉽고 편해요.</b> 부담 갖지 마시고 편하게 오세요.",
+  faq:[["아픈 데 없는데 가야 하나요?","네. 증상이 없을 때 발견하면 가장 간단하게 끝나요. 그게 정기검진의 핵심이에요."]]}
+];
+
+/* ===== 렌더 ===== */
+const VER = "v1.0 · 2026-06-10 · 사계절치과";
+document.getElementById('ver').textContent = VER;
+const listEl = document.getElementById('list');
+const emptyEl = document.getElementById('empty');
+const countEl = document.getElementById('count');
+const chipsEl = document.getElementById('chips');
+let activeCat = 'all', query = '';
+
+function callBlock(c){
+  return `<div class="call ${c.t}"><div class="c-title">${ic(c.t)} ${c.ti}</div><ul>${c.li.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+}
+function ic(t){return t==='danger'?'🚨':t==='warn'?'⚠️':t==='ok'?'💚':'💡';}
+
+function txCard(t){
+  const steps = t.steps.map(s=>`<li class="visit"><span class="v-no">${s.no}</span>${s.gap?`<span class="v-gap">${s.gap}</span>`:''}<div class="v-do">${s.do}</div>${s.care?`<div class="v-care">🏠 ${s.care}</div>`:''}</li>`).join('');
+  const cares = t.care.map(callBlock).join('');
+  const faqs = (t.faq||[]).map(f=>`<details class="faq"><summary>${f[0]}</summary><div class="a">${f[1]}</div></details>`).join('');
+  const reassure = t.reassure?`<div class="call ok"><div class="c-title">💚 안심하세요</div>${t.reassure}</div>`:'';
+  return `<details class="tx" id="tx-${t.id}" data-cat="${t.cat}" data-name="${t.name} ${t.meta}">
+    <summary>
+      <div class="tx-emoji">${t.emoji}</div>
+      <div class="tx-head"><div class="tx-name">${t.name}</div><div class="tx-meta">${t.meta}</div></div>
+      <div class="tx-visits">${t.visits}</div>
+      <div class="tx-arrow">▶</div>
+    </summary>
+    <div class="tx-body">
+      <div class="oneliner"><span class="lbl">한 줄 요약</span>${t.one}</div>
+      <h3 class="sec">📅 우리 치과에서는 이렇게 진행해요</h3>
+      <ul class="timeline">${steps}</ul>
+      <h3 class="sec">🏠 집에서 지킬 주의사항</h3>
+      ${cares}
+      ${reassure}
+      ${faqs?`<h3 class="sec">❓ 자주 묻는 질문</h3>${faqs}`:''}
+    </div>
+  </details>`;
+}
+
+function render(){
+  const q = query.trim().toLowerCase();
+  const items = TX.filter(t=>{
+    const okCat = activeCat==='all' || t.cat===activeCat;
+    const okQ = !q || (t.name+' '+t.meta+' '+t.one).toLowerCase().includes(q);
+    return okCat && okQ;
+  });
+  listEl.innerHTML = items.map(txCard).join('');
+  emptyEl.hidden = items.length>0;
+  countEl.textContent = `${items.length}개 치료 안내`;
+}
+
+function renderChips(){
+  chipsEl.innerHTML = CATS.map(([k,label])=>`<button class="chip" data-cat="${k}" aria-pressed="${k===activeCat}">${label}</button>`).join('');
+}
+chipsEl.addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b)return;
+  activeCat=b.dataset.cat; renderChips(); render();
+});
+document.getElementById('q').addEventListener('input',e=>{query=e.target.value; render();});
+
+renderChips(); render();
+
+/* to top */
+const toTop=document.getElementById('toTop');
+addEventListener('scroll',()=>{ toTop.classList.toggle('on', scrollY>500); });
+toTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+
+/* 해시로 특정 치료 바로 열기 (예: ...#tx-implant) */
+function openHash(){
+  const id=location.hash.slice(1);
+  if(id){ const el=document.getElementById(id); if(el){el.open=true; el.scrollIntoView({behavior:'smooth',block:'start'});} }
+}
+addEventListener('hashchange',openHash);
+openHash();
+</script>
+</body>
+</html>
